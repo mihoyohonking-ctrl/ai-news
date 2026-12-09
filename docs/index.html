@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Market Agent</title>
+<style>:root{--bg:#f6f5f1;--card:#fff;--text:#1d1d1b;--muted:#6b6a65;--line:#e2e0d8}@media(prefers-color-scheme:dark){:root{--bg:#151618;--card:#202225;--text:#ecebe6;--muted:#a1a09a;--line:#34363a}}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,"Noto Sans Thai",sans-serif}main{max-width:760px;margin:0 auto;padding:18px 16px 48px}h1{font-size:1.4rem;margin:0}.sub{color:var(--muted);font-size:.85rem;margin:2px 0 12px}
+.f{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px}button.on{background:#1f5fbf;color:#fff;border-color:#1f5fbf}
+.i{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:10px 12px;margin-bottom:8px}.t{font-size:.75rem;font-weight:600;color:var(--c)}b{display:block}a{color:inherit}.m{color:var(--muted);font-size:.8rem}</style></head>
+<body><main><h1>AI Market Agent</h1><div class="sub" id="u">กำลังโหลด...</div><div class="f" id="f"></div><div id="l"></div></main>
+<script>
+const C={"ลบ":["แง่ลบ","#c0392b"],"บวก":["แง่บวก","#1e8a4c"],"ผลงาน":["ผลงาน AI","#7b4fc2"],"ต้องการ":["AI ต้องการ","#b7791f"],"ทิศทาง":["ทิศทาง","#1f5fbf"]};
+let all=[],cur="ทั้งหมด";const f=document.getElementById("f");
+["ทั้งหมด",...Object.keys(C)].forEach(k=>{const b=document.createElement("button");b.textContent=k==="ทั้งหมด"?k:C[k][0];b.onclick=()=>{cur=k;[...f.children].forEach(x=>x.className="");b.className="on";draw()};if(k===cur)b.className="on";f.appendChild(b)});
+function draw(){const l=document.getElementById("l");l.textContent="";all.filter(i=>cur==="ทั้งหมด"||i.cat===cur).forEach(i=>{const c=C[i.cat]||C["ทิศทาง"];const d=document.createElement("div");d.className="i";d.style.setProperty("--c",c[1]);
+const t=document.createElement("span");t.className="t";t.textContent=c[0]+" · สำคัญ "+i.importance+"/5";const h=document.createElement("b");const a=document.createElement("a");a.textContent=i.headline;
+if(/^https?:\/\//.test(i.link)){a.href=i.link;a.target="_blank";a.rel="noopener"}h.appendChild(a);const s=document.createElement("span");s.textContent=i.summary;const m=document.createElement("div");m.className="m";m.textContent=i.added||"";d.append(t,h,s,m);l.appendChild(d)})}
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(r=>{all=r.items;document.getElementById("u").textContent="อัปเดตล่าสุด "+r.updated;draw()}).catch(()=>{document.getElementById("u").textContent="ยังไม่มีข้อมูล รอรอบแรก"});
+</script></body></html>
